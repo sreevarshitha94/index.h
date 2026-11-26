@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>NETRA - Robot Mission Control</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #07101f;
+    color: white;
+    font-family: Arial, Helvetica, sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* NAVBAR */
+
+.navbar {
+    height: 102px;
+    width: 100%;
+    background: #07101f;
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid #17263d;
+    white-space: nowrap;
+}
+
+/* LOGO SECTION */
+
+.logo-section {
+    height: 102px;
+    display: flex;
+    align-items: center;
+    padding: 0 15px;
+    gap: 12px;
+    background: #101d33;
+    border-right: 1px solid #263650;
+}
+
+.logo-box {
+    width: 48px;
+    height: 52px;
+    background: #287fe0;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    font-weight: bold;
+    color: white;
+}
+
+.logo-text h1 {
+    font-size: 30px;
+    color: #3189ed;
+    letter-spacing: 3px;
+}
+
+.logo-text p {
+    font-size: 7px;
+    color: #8999b1;
+    margin-top: 4px;
+    letter-spacing: 0.5px;
+}
+
+/* NAVIGATION LINKS */
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    padding: 0 22px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #91a0b8;
+    font-size: 12px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: #3189ed;
+}
+
+/* SYSTEM STATUS */
+
+.status-section {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-left: auto;
+    padding: 0 15px;
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+    background: #00d69a;
+    border-radius: 50%;
+    box-shadow: 0 0 8px #00d69a;
+}
+
+.status-text {
+    font-size: 9px;
+    color: #00d69a;
+    letter-spacing: 0.5px;
+}
+
+.clock {
+    font-family: monospace;
+    font-size: 11px;
+    color: white;
+    margin-left: 8px;
+}
+
+/* DISPATCH BUTTON */
+
+.dispatch-btn {
+    height: 72px;
+    min-width: 105px;
+    background: #287fe0;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-weight: bold;
+    font-size: 12px;
+    cursor: pointer;
+    margin-right: 0;
+    transition: 0.3s;
+}
+
+.dispatch-btn:hover {
+    background: #4296f5;
+}
+
+/* MAIN DASHBOARD */
+
+main {
+    min-height: calc(100vh - 102px);
+    background: #07101f;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 600px) {
+    .navbar {
+        width: 100%;
+        min-width: 690px;
+    }
+
+    .logo-section {
+        padding: 0 15px;
+    }
+
+    .nav-links {
+        gap: 22px;
+    }
+
+    .status-section {
+        padding: 0 12px;
+    }
+
+    .dispatch-btn {
+        width: 105px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <!-- NETRA LOGO -->
+    <div class="logo-section">
+
+        <div class="logo-box">
+            N
+        </div>
+
+        <div class="logo-text">
+            <h1>NETRA</h1>
+            <p>ROBOT MISSION CONTROL</p>
+        </div>
+
+    </div>
+
+    <!-- NAVIGATION -->
+    <nav class="nav-links">
+        <a href="#">Dashboard</a>
+        <a href="#">Fleet</a>
+        <a href="#">Telemetry</a>
+        <a href="#">Alerts</a>
+    </nav>
+
+    <!-- SYSTEM STATUS -->
+    <div class="status-section">
+
+        <span class="status-dot"></span>
+
+        <span class="status-text">
+            SYSTEM<br>ONLINE
+        </span>
+
+        <span class="clock" id="clock">
+            21:39:18
+        </span>
+
+    </div>
+
+    <!-- DISPATCH MISSION BUTTON -->
+    <button class="dispatch-btn"
+        onclick="dispatchMission()">
+
+        +<br>
+        Dispatch<br>
+        Mission
+
+    </button>
+
+</header>
+
+<!-- EMPTY DASHBOARD AREA -->
+<main>
+</main>
+
+<script>
+
+// LIVE DIGITAL CLOCK
+
+function updateClock() {
+
+    const now = new Date();
+
+    const hours = String(now.getHours()).padStart(2, "0");
+    const minutes = String(now.getMinutes()).padStart(2, "0");
+    const seconds = String(now.getSeconds()).padStart(2, "0");
+
+    document.getElementById("clock").textContent =
+        hours + ":" + minutes + ":" + seconds;
+}
+
+updateClock();
+
+setInterval(updateClock, 1000);
+
+
+// DISPATCH MISSION BUTTON
+
+function dispatchMission() {
+    alert("Dispatch Mission clicked!");
+}
+
+</script>
+
+</body>
+</html>
